@@ -1,2 +1,50 @@
 # applied-ml-and-stats
+
 Modular machine learning, deep learning, statistical analysis, and Bayesian modeling notebooks.
+
+## Environment Setup
+
+Requires [`uv`](https://docs.astral.sh/uv/).
+
+### Quick Start (Cloned Repo)
+
+Install the exact dependency versions from `uv.lock`:
+
+```bash
+uv sync --locked --no-install-project
+```
+
+### Recreating From Scratch (Optional)
+
+#### 1. Prepare the environment
+
+Install Python 3.12 and initialize the project:
+
+```bash
+uv python install 3.12
+uv init --python 3.12 --no-package
+```
+
+#### 2. Install dependencies
+
+Add the required libraries and verify the installed packages:
+
+```bash
+uv add jupyter
+uv add numpy "pandas<3.0" scipy statsmodels
+uv add scikit-learn pymc
+uv add "shap>=0.45.0" "numba>=0.58.0" captum
+uv add torch torchvision lightning
+uv add matplotlib seaborn
+uv add transformers datasets huggingface_hub accelerate
+uv pip list
+```
+
+### Run JupyterLab
+
+Once the environment is set up via either method above:
+
+```bash
+uv run jupyter lab
+```
+
