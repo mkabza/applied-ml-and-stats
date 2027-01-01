@@ -11,7 +11,7 @@ Requires [`uv`](https://docs.astral.sh/uv/).
 Install the exact dependency versions from `uv.lock`:
 
 ```bash
-uv sync --locked --no-install-project
+uv sync --locked
 ```
 
 ### Recreating From Scratch (Optional)
@@ -22,7 +22,7 @@ Install Python 3.12 and initialize the project:
 
 ```bash
 uv python install 3.12
-uv init --python 3.12 --no-package
+uv init --python 3.12
 ```
 
 #### 2. Install dependencies
@@ -31,12 +31,13 @@ Add the required libraries and verify the installed packages:
 
 ```bash
 uv add jupyter
-uv add numpy "pandas<3.0" scipy statsmodels
-uv add scikit-learn pymc
-uv add "shap>=0.45.0" "numba>=0.58.0" captum
-uv add torch torchvision lightning
+uv add numpy "pandas<3.0" scipy statsmodels scikit-learn
 uv add matplotlib seaborn
+uv add torch torchvision lightning
+uv add "shap>=0.45.0" "numba>=0.58.0" captum
+uv add pymc pyro-ppl
 uv add transformers datasets huggingface_hub accelerate
+uv add --dev jupytext jupyterlab-git
 uv pip list
 ```
 

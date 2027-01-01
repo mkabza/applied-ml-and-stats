@@ -28,7 +28,7 @@ def plot_train_val_metric(ax, epoch_df, train_col, val_col, title, ylabel, ylim=
     ax.legend()
     ax.grid(True, alpha=0.3)
 
-# --- 2. Reusable plotting helper (matches your plot_pair style) ---
+
 def _group_features(
     attrs_np: np.ndarray,
     x_np: np.ndarray,
@@ -79,7 +79,7 @@ def plot_attribution_summary(
     scope = 'Grouped by Base Column' if aggregate else 'Raw Encoded Columns'
     fig, (ax_bar, ax_bee) = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
 
-    # 1. Global importance (mean |attribution|)
+    # Global importance (mean |attribution|)
     y_pos = np.arange(len(top_idx))
     ax_bar.barh(y_pos, mean_abs[top_idx], color='#4c72b0')
     ax_bar.set_yticks(y_pos)
@@ -88,7 +88,7 @@ def plot_attribution_summary(
     ax_bar.set_title(f'{method_name} Global Importance ({scope})', fontsize=11)
     ax_bar.grid(True, axis='x', alpha=0.3)
 
-    # 2. Local distribution (SHAP-style jittered beeswarm)
+    # Local distribution (SHAP-style jittered beeswarm)
     rng = np.random.default_rng(seed)
     sc = None
     for row, feat_i in enumerate(top_idx):
