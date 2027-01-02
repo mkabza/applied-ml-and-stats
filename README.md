@@ -49,3 +49,11 @@ Once the environment is set up via either method above:
 uv run jupyter lab
 ```
 
+### Sync Notebook Script Mirrors
+
+Notebooks in `notebooks/` are paired with clean `.py` mirrors in `scripts/` via Jupytext for lightweight diffs and code review. To update the mirrors after editing a notebook:
+
+```bash
+uv run jupytext --sync notebooks/*.ipynb
+```
+
